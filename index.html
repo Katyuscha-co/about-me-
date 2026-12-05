@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Катюша — Учениця 11 класу | Сайт-візитка</title>
+    
+    <!-- Підключення Google Fonts (Plus Jakarta Sans & Montserrat для ідеальної кирилиці) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Підключення Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Конфігурація Tailwind для підтримки темної теми та власних шрифтів -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Додаткові стилі для скляного ефекту (glassmorphism) та плавних переходів -->
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        
+        .glass-card {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Декоративні фонові плями */
+        .blob-1 {
+            position: absolute;
+            top: -10%;
+            left: -5%;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.45;
+        }
+        
+        .blob-2 {
+            position: absolute;
+            bottom: 10%;
+            right: -5%;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-fuchsia-500 selection:text-white">
+
+    <!-- Фонові декоративні градієнтні плями -->
+    <div class="blob-1 bg-gradient-to-tr from-rose-300 via-fuchsia-300 to-indigo-300 dark:from-rose-900/40 dark:via-fuchsia-900/40 dark:to-indigo-900/40 pointer-events-none"></div>
+    <div class="blob-2 bg-gradient-to-bl from-amber-200 via-pink-300 to-purple-300 dark:from-amber-900/30 dark:via-pink-900/30 dark:to-purple-900/30 pointer-events-none"></div>
+
+    <!-- Навігаційна панель -->
+    <header class="sticky top-0 z-50 glass-card bg-white/75 dark:bg-slate-900/75 border-b border-slate-200/70 dark:border-slate-800/70 transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Логотип / Ім'я -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-fuchsia-500 to-rose-500 flex items-center justify-center text-white font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
+                    К
+                </span>
+                <span class="font-bold text-lg tracking-tight bg-gradient-to-r from-fuchsia-600 to-rose-500 dark:from-fuchsia-400 dark:to-rose-400 bg-clip-text text-transparent">
+                    Катюша
+                </span>
+            </a>
+
+            <!-- Навігаційні посилання та перемикач теми -->
+            <div class="flex items-center gap-3 sm:gap-6">
+                <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#about" class="hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors">Мої інтереси</a>
+                    <a href="#study" class="hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors">Топ-3 сайти</a>
+                </nav>
+
+                <!-- Кнопка перемикання теми (Light / Dark) -->
+                <button id="theme-toggle" aria-label="Перемкнути тему" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
+                    <!-- Іконка сонця (показується в темній темі) -->
+                    <svg id="sun-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+                    </svg>
+                    <!-- Іконка місяця (показується у світлій темі) -->
+                    <svg id="moon-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Головний контент -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 space-y-24">
+
+        <!-- 1. Головний екран (Hero Section) -->
+        <section class="text-center max-w-3xl mx-auto pt-4 sm:pt-10">
+            <!-- Бейдж статусу -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-fuchsia-100/80 dark:bg-fuchsia-950/70 border border-fuchsia-200 dark:border-fuchsia-800/60 text-fuchsia-700 dark:text-fuchsia-300 text-xs sm:text-sm font-semibold mb-6 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-fuchsia-500 animate-ping"></span>
+                <span>Учениця 11 класу ✨</span>
+            </div>
+
+            <!-- Заголовок привітання -->
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                Привіт! Я — 
+                <span class="bg-gradient-to-r from-fuchsia-600 via-rose-500 to-amber-500 dark:from-fuchsia-400 dark:via-rose-400 dark:to-amber-300 bg-clip-text text-transparent">
+                    Катюша
+                </span>
+            </h1>
+
+            <!-- Життєрадісний слоган -->
+            <p class="text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed mb-8 max-w-2xl mx-auto font-normal">
+                Поєдную енергію живого ритму, творчість у світі краси та натхнення від вивчення іноземних мов. Готуюсь до випускного та відкриваю нові горизонти щодня!
+            </p>
+
+            <!-- Кнопки швидкого переходу -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#about" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-fuchsia-600 to-rose-500 hover:from-fuchsia-500 hover:to-rose-400 text-white font-semibold shadow-lg shadow-fuchsia-500/25 hover:shadow-fuchsia-500/40 hover:-translate-y-0.5 transition-all duration-200">
+                    Дізнатися більше про мене
+                </a>
+                <a href="#study" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-semibold border border-slate-200 dark:border-slate-700 shadow-sm hover:-translate-y-0.5 transition-all duration-200">
+                    Мої сайти для навчання
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Секція «Про мене та мої інтереси» -->
+        <section id="about" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-fuchsia-600 dark:text-fuchsia-400">Чим я живу</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-2">Про мене та мої інтереси</h2>
+                <p class="text-slate-500 dark:text-slate-400 mt-2 text-sm sm:text-base max-w-xl mx-auto">
+                    Три головні напрямки, які заряджають мене енергією після шкільних уроків
+                </p>
+            </div>
+
+            <!-- Сітка з 3 карток інтересів -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                
+                <!-- Картка 1: Барабани -->
+                <div class="group rounded-3xl p-7 bg-white/80 dark:bg-slate-900/80 glass-card border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:shadow-rose-500/10 hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-100 dark:bg-rose-950/80 text-3xl flex items-center justify-center mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+                        🥁
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-800 dark:text-white group-hover:text-rose-500 dark:group-hover:text-rose-400 transition-colors">
+                        Барабани
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                        Ритм, драйв та чиста енергія музики! Гра на ударній установці допомагає перезавантажитися, відчути пульс улюблених треків і тримати власний темп у житті.
+                    </p>
+                </div>
+
+                <!-- Картка 2: Makeup -->
+                <div class="group rounded-3xl p-7 bg-white/80 dark:bg-slate-900/80 glass-card border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:shadow-fuchsia-500/10 hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-fuchsia-100 dark:bg-fuchsia-950/80 text-3xl flex items-center justify-center mb-5 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300">
+                        💄
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-800 dark:text-white group-hover:text-fuchsia-600 dark:group-hover:text-fuchsia-400 transition-colors">
+                        Makeup
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                        Мистецтво макіяжу як спосіб самовираження. Люблю креативність, гру кольорів, блискітки та сміливі експерименти з новими естетичними образами.
+                    </p>
+                </div>
+
+                <!-- Картка 3: Мови -->
+                <div class="group rounded-3xl p-7 bg-white/80 dark:bg-slate-900/80 glass-card border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-100 dark:bg-indigo-950/80 text-3xl flex items-center justify-center mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+                        🌍
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-800 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                        Іноземні мови
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                        Кожна нова мова — це ключ до іншої культури, музики та спілкування без кордонів. Із задоволенням вивчаю англійську та німецьку мови.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. Секція «3 улюблені сайти для навчання» -->
+        <section id="study" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-rose-500 dark:text-rose-400">Мої рекомендації</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-2">3 улюблені сайти для навчання</h2>
+                <p class="text-slate-500 dark:text-slate-400 mt-2 text-sm sm:text-base max-w-xl mx-auto">
+                    Перевірені платформи, які допомагають мені вчити мови та готуватися до іспитів в 11 класі
+                </p>
+            </div>
+
+            <!-- Сітка з 3 карток навчальних платформ -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+
+                <!-- Сайт 1: British Council -->
+                <div class="flex flex-col justify-between rounded-3xl p-7 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-blue-300 dark:hover:border-blue-800 transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-bold">
+                                Англійська мова 🇬🇧
+                            </span>
+                            <span class="text-slate-400 text-xs font-semibold">#01</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2.5 text-slate-800 dark:text-white">
+                            British Council
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">
+                            Чудовий ресурс для вдосконалення англійської мови: цікаві подкасти, інтерактивні вправи на граматику, читання та аудіювання для будь-якого рівня.
+                        </p>
+                    </div>
+                    <a href="https://learnenglish.britishcouncil.org/" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-2xl bg-blue-50 hover:bg-blue-600 dark:bg-blue-950/60 dark:hover:bg-blue-600 text-blue-700 hover:text-white dark:text-blue-300 dark:hover:text-white font-semibold text-sm transition-colors duration-200 group">
+                        <span>Перейти на сайт</span>
+                        <svg class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Сайт 2: Deutsche Welle Learn German -->
+                <div class="flex flex-col justify-between rounded-3xl p-7 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-amber-300 dark:hover:border-amber-800 transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">
+                                Німецька мова 🇩🇪
+                            </span>
+                            <span class="text-slate-400 text-xs font-semibold">#02</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2.5 text-slate-800 dark:text-white">
+                            Deutsche Welle Learn German
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">
+                            Найкраща платформа для ефективного вивчення німецької: захопливі відеокурси (як-от «Nicos Weg»), новини простою мовою та сучасна лексика.
+                        </p>
+                    </div>
+                    <a href="https://learngerman.dw.com/" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-2xl bg-amber-50 hover:bg-amber-500 dark:bg-amber-950/60 dark:hover:bg-amber-600 text-amber-800 hover:text-white dark:text-amber-300 dark:hover:text-white font-semibold text-sm transition-colors duration-200 group">
+                        <span>Перейти на сайт</span>
+                        <svg class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Сайт 3: Anki -->
+                <div class="flex flex-col justify-between rounded-3xl p-7 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-emerald-300 dark:hover:border-emerald-800 transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+                                Пам'ять та іспити 🧠
+                            </span>
+                            <span class="text-slate-400 text-xs font-semibold">#03</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2.5 text-slate-800 dark:text-white">
+                            Anki
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">
+                            Розумні флеш-картки з алгоритмом інтервального повторення. Незамінний інструмент для швидкого запам'ятовування нових слів та підготовки до іспитів.
+                        </p>
+                    </div>
+                    <a href="https://apps.ankiweb.net/" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-600 dark:bg-emerald-950/60 dark:hover:bg-emerald-600 text-emerald-700 hover:text-white dark:text-emerald-300 dark:hover:text-white font-semibold text-sm transition-colors duration-200 group">
+                        <span>Перейти на сайт</span>
+                        <svg class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"></path>
+                        </svg>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Футер -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/60 glass-card">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <p class="font-medium text-center sm:text-left">
+                © 2026 <span class="text-slate-800 dark:text-slate-200 font-semibold">Катюша</span>, 11 клас. Усі права захищено.
+            </p>
+            <div class="flex items-center gap-4">
+                <span class="text-xs px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    🥁 Ритм • 💄 Стиль • 🌍 Мови
+                </span>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="hover:text-fuchsia-600 dark:hover:text-fuchsia-400 font-medium transition-colors">
+                    Вгору ↑
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипт для перемикання світлої та темної теми -->
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const htmlElement = document.documentElement;
+
+        // Перевірка збереженої теми або системних налаштувань
+        function initTheme() {
+            const savedTheme = localStorage.getItem('katyusha-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                htmlElement.classList.add('dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                htmlElement.classList.remove('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        }
+
+        // Обробник кліку на кнопку зміни теми
+        themeToggleBtn.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+            const isDark = htmlElement.classList.contains('dark');
+            
+            localStorage.setItem('katyusha-theme', isDark ? 'dark' : 'light');
+            
+            if (isDark) {sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        });
+
+        // Ініціалізація при завантаженні сторінки
+        initTheme();
+    </script>
+</body>
+</html>
